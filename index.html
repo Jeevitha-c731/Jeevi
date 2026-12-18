@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeevi Boutique</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf7;
+    color: #493333;
+}
+
+header {
+    background: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+header h2 {
+    color: #bd5278;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493333;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #bd5278;
+}
+
+button, .btn {
+    background: #bd5278;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .btn:hover {
+    background: #873552;
+}
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background:
+    linear-gradient(90deg, #fff0f2 35%, transparent),
+    url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600")
+    center/cover;
+    animation: fade 1.5s;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #bd5278;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.small {
+    color: #bd5278;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.collection {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.collection h1 {
+    margin: 15px;
+    font-size: 38px;
+}
+
+.filters {
+    margin: 30px;
+}
+
+.filters button {
+    margin: 5px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    box-shadow: 0 5px 20px #00000015;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 5px;
+}
+
+.price {
+    color: #bd5278;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.about {
+    background: #fce8ed;
+    text-align: center;
+    padding: 75px 15%;
+}
+
+.about h1, .contact h1 {
+    color: #a53e66;
+    margin-bottom: 20px;
+}
+
+.about p, .contact p {
+    line-height: 2;
+}
+
+.contact {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.contact .btn {
+    display: inline-block;
+    margin: 20px;
+}
+
+footer {
+    background: #593344;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌸 Jeevi Boutique</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">Collections</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button onclick="showCart()">
+        🛍️ Cart (<span id="count">0</span>)
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="small">WELCOME TO JEEVI BOUTIQUE</p>
+
+        <h1>
+            Style That Makes
+            You <span>Beautiful</span>
+        </h1>
+
+        <p>
+            Discover your perfect style with our
+            beautiful traditional and modern dresses.
+        </p>
+
+        <a href="#collection" class="btn">
+            Explore Collection
+        </a>
+    </div>
+</section>
+
+<section class="collection" id="collection">
+
+    <p class="small">OUR COLLECTION</p>
+    <h1>Beautiful Dresses</h1>
+    <p>Find your favourite fashion style.</p>
+
+    <div class="filters">
+        <button onclick="filterDress('All')">All</button>
+        <button onclick="filterDress('Saree')">Sarees</button>
+        <button onclick="filterDress('Kurti')">Kurtis</button>
+        <button onclick="filterDress('Gown')">Gowns</button>
+        <button onclick="filterDress('Western')">Western</button>
+    </div>
+
+    <div class="products" id="products"></div>
+
+</section>
+
+<section class="about" id="about">
+    <h1>About Jeevi Boutique</h1>
+
+    <p>
+        Jeevi Boutique brings you a beautiful
+        collection of traditional and modern dresses.
+        We believe every dress tells a story.
+        Choose your favourite style and shine every day!
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h1>Contact Us</h1>
+
+    <p>Love our collections? Get in touch with us!</p>
+
+    <a href="https://wa.me/" class="btn" target="_blank">
+        Contact on WhatsApp
+    </a>
+
+    <p>Email: jeeviboutique@gmail.com</p>
+</section>
+
+<footer>
+    <h2>🌸 Jeevi Boutique</h2>
+    <p>Fashion • Beauty • Elegance</p>
+    <p>© 2026 Jeevi Boutique. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const dresses = [
+{
+    name: "Traditional Silk Saree",
+    type: "Saree",
+    price: 2499,
+    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
+},
+{
+    name: "Designer Party Gown",
+    type: "Gown",
+    price: 3299,
+    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600"
+},
+{
+    name: "Elegant Kurti",
+    type: "Kurti",
+    price: 999,
+    image: "https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=600"
+},
+{
+    name: "Western Dress",
+    type: "Western",
+    price: 1599,
+    image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+},
+{
+    name: "Floral Saree",
+    type: "Saree",
+    price: 1899,
+    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600"
+},
+{
+    name: "Evening Gown",
+    type: "Gown",
+    price: 2799,
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
+},
+{
+    name: "Casual Kurti",
+    type: "Kurti",
+    price: 799,
+    image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
+},
+{
+    name: "Party Wear Dress",
+    type: "Western",
+    price: 1999,
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600"
+}
+];
+
+let cart = [];
+
+function displayDresses(items) {
+
+    const products = document.getElementById("products");
+
+    products.innerHTML = items.map((dress, index) => `
+        <div class="card">
+            <img src="${dress.image}" alt="${dress.name}">
+            <h3>${dress.name}</h3>
+            <p class="price">₹${dress.price}</p>
+            <button onclick="addToCart(${dresses.indexOf(dress)})">
+                Add to Cart
+            </button>
+        </div>
+    `).join("");
+}
+
+function filterDress(type) {
+
+    if (type === "All") {
+        displayDresses(dresses);
+    } else {
+        displayDresses(
+            dresses.filter(dress => dress.type === type)
+        );
+    }
+}
+
+function addToCart(index) {
+
+    cart.push(dresses[index]);
+
+    document.getElementById("count").innerText = cart.length;
+
+    alert(dresses[index].name + " added to cart!");
+}
+
+function showCart() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    let items = cart.map(item =>
+        item.name + " - ₹" + item.price
+    ).join("\n");
+
+    alert(
+        "YOUR JEEVI BOUTIQUE CART\n\n" +
+        items +
+        "\n\nTotal Items: " + cart.length +
+        "\nTotal Amount: ₹" + total
+    );
+}
+
+displayDresses(dresses);
+
+</script>
+
+</body>
+</html>
